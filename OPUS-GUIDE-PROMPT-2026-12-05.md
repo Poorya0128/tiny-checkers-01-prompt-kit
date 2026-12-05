@@ -1,5 +1,12 @@
 # Opus task: step-by-step guide to make this checkers engine stronger, faster, more efficient, and smaller
 
+## Files (read these first)
+
+- **Champion engine (highest-rated version, the subject of this guide):** https://github.com/Poorya0128/tiny-checkers-01-prompt-kit/blob/main/engine-v2-champion.py
+- Variant U (4,311 B packed, root unified into S, EGTB/malus/aspiration dropped): https://github.com/Poorya0128/tiny-checkers-01-prompt-kit/blob/main/engine-v2-unified-4311.py
+- Variant M (3,986 B packed, under cap, killers/history/static-pruning also dropped): https://github.com/Poorya0128/tiny-checkers-01-prompt-kit/blob/main/engine-v2-min-3986.py
+- Repo: https://github.com/Poorya0128/tiny-checkers-01-prompt-kit
+
 ## What I need from you
 
 Write a **detailed, step-by-step implementation guide** (ordered, concrete, code-level) for the Python checkers engine in `engine-v2-champion.py` in this repo, covering all four goals:
