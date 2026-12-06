@@ -141,3 +141,5 @@ cd guide-2026-12-06/nettools && KIT=... ./mkhouse.sh
 | `nettools/mkhouse.sh`، `neteval.mjs`، `gen.mjs`، `screen.sh`، `cmp.py` | موتور house با eval شبکه: ساخت داده و غربال جفتی |
 | `nettools/train.c`، `prep.py`، `mkpos.py`، `nwenc.py` | trainer سریع C (یک میلیون رکورد در هر epoch در کمتر از ۱ ثانیه)، ساخت داده و کدگذاری NW |
 | `nettools/qcd.c`، `q16c.json`، `net0.json` | کوانتیزه کردن Q16 با coordinate descent؛ شبکه‌ی فعلی به‌صورت JSON |
+
+`main.py` (v4): 4,073 B, sha256 `7ecce098a92c211af97c9c3216a284adfd1e9598a71d4a05b10dca65872e84c0`

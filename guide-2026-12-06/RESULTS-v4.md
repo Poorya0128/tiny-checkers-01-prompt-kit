@@ -68,3 +68,5 @@ Fine-tune data: 1,807 new games (teacher at 64k nodes vs the house; 70% L8, 10% 
 2. Screen it with `nettools/screen.sh` and continue only on ≥ +0.02.
 3. Confirm with `tools/pool.py` on L8, seeds 1–16.
 4. If a bigger net (H16–H18) wins but does not fit, Q16 via `qcd.c` frees about 200 B for about −0.01.
+
+`main.py` (v4): 4,073 B, sha256 `7ecce098a92c211af97c9c3216a284adfd1e9598a71d4a05b10dca65872e84c0`
