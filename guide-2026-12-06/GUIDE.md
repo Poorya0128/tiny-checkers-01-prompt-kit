@@ -3,6 +3,8 @@
 Subject: `engine-v2-champion.py` and its smaller variants U (`engine-v2-unified-4311.py`) and M (`engine-v2-min-3986.py`).
 Every number below was measured in this session unless marked "untested". Persian version: [`GUIDE-FA.md`](GUIDE-FA.md).
 
+> **Update 2026-12-06 14:40Z:** new results are in [`RESULTS-v4.md`](RESULTS-v4.md). `main.py` is now **v4** (4,073 B, contempt 40); v3 moved to `engines/main-v3-4070.py`. **Correction:** this guide says extra nodes show no effect. Paired tests show 2× nodes ≈ +0.023 and 0.5× ≈ −0.057 on L8.
+
 ## Summary
 
 - `main.py` in this folder (**v3**) is **4,070 B**, under the 4,096 B cap. It played 8 full ladder trials without error.
