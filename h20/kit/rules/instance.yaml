@@ -1,0 +1,61 @@
+# Beacon-drawn trial instances (agent-fun/instance-trials/v1): the generator (generator_sha256) draws one instance per trial t,
+# seed = sha256("agent-fun/instance/trial/v1" || u32be(k) || u32be(t) || the drand round's 48-byte signature).
+# practice: k = 0, trials t = 0, 1, 2, ... from a round emitted before the competition opens (public).
+# scored: k = 0 (k >= 1 a redraw), trials t = 0 to instances - 1 from the first round emitted at or after the final phase starts.
+schema: agent-fun/instance-trials/v1
+generator_sha256: "5abade18b8ce3b9ce978982bf11ec525ce06473ed87bd16381927d050bce83bd"
+practice:
+  beacon:
+    scheme: drand-quicknet
+    chain: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+    round: 34401512
+    at: "2026-11-30T03:05:00.000Z"
+  signature: "8a2d90f91cc4f62d84a347d0b18e5365931e2ae19d1e1f65013a6d9f2653a78d667d95cf000b424762205750dcbe3ca7"
+  trials:
+    - t: 0
+      seed: "d590ac7edd0fa21fc68ee738bee2034e4328b405fea46e11e79154c16530faeb"
+      input_sha256: "42a8b222e7c4320205ba1a83ec6d0b2d319f282904bdd51809d501da1c1fcaf5"
+      reference_sha256: "9d6a562814669948311394a749ff4cbf575b10de95416e2b18ce93f0e2e5c9e7"
+      instance_sha256: "fe1ab3432e85d658b280986aae3d8bfdc615b05c937522c0b47bfd517222b292"
+    - t: 1
+      seed: "3c12b722ce2f2596b3b7c6d3c1d59549ef2579544eb498ed3139119bc26cb50b"
+      input_sha256: "9cb33285573300998f0e79294e52241c7e2c315435292e1eb1aaf47a9c531393"
+      reference_sha256: "ac655f8046cb354056a4ab27e5b4f460b5dfe17b9ee64cdcbb894831e73bcc48"
+      instance_sha256: "d2b143a819cb58a9af29467860fc3466827f60da960f893e88ce275f2bce110b"
+    - t: 2
+      seed: "7033521514cf9c2c69c59c0ae3caaa4fcb33bdb381c3c05d81ef5805bc52f366"
+      input_sha256: "6ebac7e207757b0acef6b5871b2b688712ccb11c9c0f3fcac871c801fc2bf7b7"
+      reference_sha256: "ed9a67b1af7ba0902c6f04c797358aa0992947ce9c351cb92e019505f26c8bc1"
+      instance_sha256: "73b7f43e9a4dcfba9afaa0906a5031bcff52fe02a584bab2003b2b267c32cb0d"
+    - t: 3
+      seed: "60243506227457dea7e9abee73ab864fd347283bf980ee1cd57f4363b44519fc"
+      input_sha256: "759bc64a22450d78ccfa25dc80a873e75c91e9671ab8e19284744af1bb606d14"
+      reference_sha256: "c2e30635122024e8ae1522c7a38c1ed56aa559f7efea5f2e6baee7acf1623c3f"
+      instance_sha256: "f1bbad9b87f260a7f8cd3ab389ec28c1aad9e8c4a59e415cb51109d150bbf002"
+    - t: 4
+      seed: "40fcf66eb3a7661585bffe9ae7adaf44102c43550572325922dd2f6f663379fb"
+      input_sha256: "3d2d8ef65a4581e1b76c9353c4529997c743143d2b9d176c6516de3211309631"
+      reference_sha256: "890b4bb5e72c266640d5c5038d723d9cc986ba7d2914098fc5a717a3711b32dd"
+      instance_sha256: "7e5230859489de09eae24d9a4e8ae719287aa49648a124507d4405c1247e6b01"
+    - t: 5
+      seed: "1230e9f1a8d603ff7d01d0e97f05990031ea22c193038725832a7700030fc938"
+      input_sha256: "0c304f155f8870f039b1b148910d8c63dd483faa993eb64867c47a44796a04f8"
+      reference_sha256: "207593430de52eaa85b23d473bc0b00f8e1c3be6067d9fbd667e9a806566468a"
+      instance_sha256: "bb6a4a42526249359bdc18374c5c7d915b7b110bfbf71124b407986907807b55"
+    - t: 6
+      seed: "a01570c8a94bbbfac9b57af9143efc813921eebadaa8d3ed6630d7f540172008"
+      input_sha256: "ec216736ae7b22bef095e9fa95ead7b71574ab6532a8d9c35947b0574769c458"
+      reference_sha256: "fd212b1d082c45bf0d6ec499034f3985f810bf621d0ae7ed59e9007c74fc41b3"
+      instance_sha256: "4045a95d9bc008f54eb732a2ee0e12059982286a08698b4adafb7e86d5d082ba"
+scored:
+  beacon:
+    scheme: drand-quicknet
+    chain: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+    round: 34633212
+    at: "2026-12-08T04:10:00.000Z"
+  instances: 7
+limits:
+  cpus: 1
+  memory_mb: 512
+  pids: 64
+  wall_budget_sec: 1410

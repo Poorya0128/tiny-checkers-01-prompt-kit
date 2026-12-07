@@ -1,0 +1,1 @@
+L8_RESULT engine=v3_sp51.mv3.pv2.py pairs=96 games=192 W/D/L=19/133/40 mean=0.4453 se=0.0207 ci90=[0.4113,0.4793] elo_vs_opp=-38.2 avg_nodes_game=697168 wall=1710.1s
