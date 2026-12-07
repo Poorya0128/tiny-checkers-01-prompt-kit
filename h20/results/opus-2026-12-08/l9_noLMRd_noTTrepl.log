@@ -1,0 +1,1 @@
+L8_RESULT engine=sp51R_noLMRd_noTTrepl.py pairs=96 games=192 W/D/L=4/114/74 mean=0.3177 se=0.0191 ci90=[0.2864,0.3490] elo_vs_opp=-132.8 avg_nodes_game=696453 wall=950.4s
