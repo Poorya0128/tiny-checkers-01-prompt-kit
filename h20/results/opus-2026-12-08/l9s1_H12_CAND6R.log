@@ -1,0 +1,1 @@
+L8_RESULT engine=H12_CAND6R.py pairs=96 games=192 W/D/L=5/112/75 mean=0.3177 se=0.0159 ci90=[0.2915,0.3439] elo_vs_opp=-132.8 avg_nodes_game=690366 wall=693.6s
