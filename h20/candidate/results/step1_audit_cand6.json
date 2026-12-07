@@ -1,0 +1,155 @@
+{
+  "cand6": [
+    "no_KL_full",
+    "no_LMR_double",
+    "no_TT_repl",
+    "no_JM",
+    "no_S3_MK_fast",
+    "no_TT_cap"
+  ],
+  "bytes": {
+    "H12_CAND6": {
+      "raw": 7570,
+      "pv3": 3726,
+      "pv3_info": "ALONE lc=2 lp=0 pb=0 nl=48 mf=20 k=26 q=''' raw_c=3629",
+      "pv2": 3728,
+      "pv2_info": "ALONE ds=0x100000 lc=2 pb=0 nl=128 k=132 q=''' raw_c=3627"
+    },
+    "H20_CAND6_nom": {
+      "raw": 8558,
+      "pv3": 4067,
+      "pv3_info": "ALONE lc=2 lp=0 pb=0 nl=64 mf=20 k=247 q=''' raw_c=3965",
+      "pv2": 4067,
+      "pv2_info": "ALONE ds=0x100000 lc=2 pb=0 nl=64 k=247 q=''' raw_c=3965"
+    },
+    "H20_CAND6_real": {
+      "raw": 8546,
+      "pv3": 3915,
+      "pv3_info": "ALONE lc=2 lp=0 pb=0 nl=24 mf=20 k=0 q=''' raw_c=3814",
+      "pv2": 3917,
+      "pv2_info": "ALONE ds=0x100000 lc=2 pb=0 nl=32 k=118 q=''' raw_c=3811"
+    },
+    "H20_CAND6_st20": {
+      "raw": 8558,
+      "pv3": 4139,
+      "pv3_info": "ALONE lc=2 lp=0 pb=0 nl=128 mf=20 k=44 q=''' raw_c=4034",
+      "pv2": 4139,
+      "pv2_info": "ALONE ds=0x100000 lc=2 pb=0 nl=128 k=44 q=''' raw_c=4034"
+    }
+  },
+  "verify": {
+    "H12_CAND6": {
+      "top_main_ok": true,
+      "out": "FILE=/home/hatch/.gemini/antigravity-cli/brain/5f693bdf-240e-481d-96a2-b53382835997/scratch/H12_CAND6.mv4.pv3.py bytes=3726 perft=PASS exact=1000/1000 sym=1000/1000 nps=92656 nodes=548772 dt=5.923s match=50/50 det=PASS rss_mb=98.3\nMOVES_HASH=f940f47648ba"
+    },
+    "H20_CAND6_real": {
+      "top_main_ok": true,
+      "out": "FILE=/home/hatch/.gemini/antigravity-cli/brain/5f693bdf-240e-481d-96a2-b53382835997/scratch/H20_CAND6_real.mv4.pv3.py bytes=3915 perft=PASS exact=1000/1000 sym=1000/1000 nps=83555 nodes=583542 dt=6.984s match=50/50 det=PASS rss_mb=98.3\nMOVES_HASH=0f8ca182788b"
+    }
+  },
+  "nps": {
+    "sp51_H12": {
+      "vals": [
+        92955.4,
+        92212.4,
+        90938.7,
+        87562.9,
+        94666.1
+      ],
+      "med_nps": 92212.4,
+      "pct_vs_sp51": 0.0,
+      "nodes": 536989,
+      "hash": "933d19e504a2"
+    },
+    "H12_noKL": {
+      "vals": [
+        93819.9,
+        102157.4,
+        94640.3,
+        93784.2,
+        98460.4
+      ],
+      "med_nps": 94640.3,
+      "pct_vs_sp51": 4.07,
+      "nodes": 514939,
+      "hash": "a9a2fa622663"
+    },
+    "H12_T2": {
+      "vals": [
+        95429.9,
+        96771.5,
+        96745.9,
+        95962.3,
+        98353.7
+      ],
+      "med_nps": 96745.9,
+      "pct_vs_sp51": 4.94,
+      "nodes": 548772,
+      "hash": "f940f47648ba"
+    },
+    "H12_CAND6": {
+      "vals": [
+        93064.0,
+        97270.5,
+        94403.6,
+        90410.1,
+        93591.6
+      ],
+      "med_nps": 93591.6,
+      "pct_vs_sp51": 3.25,
+      "nodes": 548772,
+      "hash": "f940f47648ba"
+    },
+    "H20_CAND6_ident": {
+      "vals": [
+        85541.1,
+        93122.0,
+        85982.5,
+        86773.7,
+        83215.7
+      ],
+      "med_nps": 85982.5,
+      "pct_vs_sp51": -5.45,
+      "nodes": 548772,
+      "hash": "f940f47648ba"
+    },
+    "H20_CAND6_real": {
+      "vals": [
+        84074.7,
+        89951.2,
+        85052.7,
+        78952.7,
+        92543.1
+      ],
+      "med_nps": 85052.7,
+      "pct_vs_sp51": -6.47,
+      "nodes": 583542,
+      "hash": "0f8ca182788b"
+    },
+    "H16_noKL_ident": {
+      "vals": [
+        94256.1,
+        93466.8,
+        93734.2,
+        90611.2,
+        90425.8
+      ],
+      "med_nps": 93466.8,
+      "pct_vs_sp51": 1.4,
+      "nodes": 514939,
+      "hash": "a9a2fa622663"
+    }
+  },
+  "swar_h20_real": {
+    "npos": 0,
+    "real_range": [
+      999,
+      -999
+    ],
+    "bound_12_12": [
+      -132,
+      103
+    ]
+  },
+  "wall_s": 297.1
+}

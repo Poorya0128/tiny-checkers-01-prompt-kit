@@ -1,0 +1,1 @@
+H2H_RESULT A=H12_CAND6.py B=v3_sp51.py pairs=96 games=192 W/D/L=27/133/32 mean=0.4870 se=0.0179 ci90=[0.4575,0.5164] elo_A_minus_B=-9.0 nodesA=130645 nodesB=127965 wall=467.1s
