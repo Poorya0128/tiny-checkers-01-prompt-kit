@@ -1,0 +1,129 @@
+--- engine-v2-champion.py	2026-12-05 19:52:26.039523038 +0000
++++ champ-g6.py	2026-12-05 20:57:25.232349833 +0000
+@@ -40,40 +40,38 @@
+         i += 1
+         Pq.append(prev)
+     COL = [sum(W[j][f] << (16 * j) for j in range(NH)) + (Pq[f] << (16 * NH)) for f in range(128)]
+-    BASE = sum((32768 + (B1q + [0])[j]) << (16 * j) for j in range(n))
++    BASE = sum((2048 + (B1q + [0])[j]) << (16 * j) for j in range(n))
+     sq = {P[i]: i for i in range(32)}
+     TAB = []
+     for s in range(2):
+         tabs = []
+         for t in range(4):
+             cc = [COL[t * 32 + (i if s == 0 else 31 - i)] if (i := sq.get(p)) is not None else 0 for p in range(36)]
+-            for c in range(4):
++            for c in range(3):
+                 tab = [0]
+-                for x in cc[9 * c:9 * c + 9]:
++                for x in cc[12 * c:12 * c + 12]:
+                     tab += [y + x for y in tab]
+                 tabs.append(tab)
+         TAB.append(tabs)
++    global LS, GI, UNP
++    import struct
++    UNP = struct.Struct('>15H').unpack
++    GI = list.__getitem__
++    LS = [[4 * Q * (a - 2048) for a in range(4096)]] + [[wj * min(max(a - 2048, 0), Q) for a in range(4096)] for wj in W2q[::-1]]
+ def NNEVAL(b, w, k, side):
+     own, opp = (b, w) if side == 0 else (w, b)
+     T = TAB[side]
+-    u = BASE
+     x = own & ~k
+-    u += T[0][x & 511] + T[1][x >> 9 & 511] + T[2][x >> 18 & 511] + T[3][x >> 27]
++    u = BASE + T[0][x & 4095] + T[1][x >> 12 & 4095] + T[2][x >> 24]
+     x = own & k
+     if x:
+-        u += T[4][x & 511] + T[5][x >> 9 & 511] + T[6][x >> 18 & 511] + T[7][x >> 27]
++        u += T[3][x & 4095] + T[4][x >> 12 & 4095] + T[5][x >> 24]
+     x = opp & ~k
+-    u += T[8][x & 511] + T[9][x >> 9 & 511] + T[10][x >> 18 & 511] + T[11][x >> 27]
++    u += T[6][x & 4095] + T[7][x >> 12 & 4095] + T[8][x >> 24]
+     x = opp & k
+     if x:
+-        u += T[12][x & 511] + T[13][x >> 9 & 511] + T[14][x >> 18 & 511] + T[15][x >> 27]
+-    z = 0
+-    for wj in W2q:
+-        a = (u & 65535) - 32768
+-        u >>= 16
+-        if a > 0:
+-            z += wj * (a if a < Q else Q)
+-    return z // Q + 4 * ((u & 65535) - 32768) + B2q
++        u += T[9][x & 4095] + T[10][x >> 12 & 4095] + T[11][x >> 24]
++    return sum(map(GI, LS, UNP(u.to_bytes(30)))) // Q + B2q
+ def build():
+     global P, SQ, VALID, PROMO, TB, TBI
+     P = [i + (i // 4 + 1) // 2 for i in range(32)]
+@@ -261,17 +259,20 @@
+             return tb
+     me, op = (b, w) if side == 0 else (w, b)
+     E = VALID & ~(b | w)
++    ttm = None
+     if d <= 0:
+-        if not CAPSRC(me, op, k, side, E):
++        src = CAPSRC(me, op, k, side, E)
++        if not src:
+             if not STEPDST(me, k, side, E):
+                 return -WIN + ply
+             if gp >= MAXPLIES:
+                 return DR if side == ME else -DR
+             return EVAL(b, w, k, side, c)
+-    usett = d > 0 and gp < 360
+-    ttm = None
++        usett = False
++    else:
++        usett = gp < 360
+     if usett:
+-        key = b | (w << 36) | (k << 72) | (side << 108) | ((c if (c > 19 or (b | w).bit_count() <= 5) else 0) << 109)
++        key = (b, w, k, side, c if (c > 19 or (b | w).bit_count() <= 5) else 0)
+         e = TT.get(key)
+         if e:
+             ed, ef, ev, ttm = e
+@@ -282,7 +283,8 @@
+             if ed >= d and (ef == 0 or (ef == 1 and ev >= beta)
+                             or (ef == 2 and ev <= alpha)):
+                 return ev
+-    src = CAPSRC(me, op, k, side, E)
++    if d > 0:
++        src = CAPSRC(me, op, k, side, E)
+     static = None
+     if 0 < d <= 2 and beta == alpha + 1 and abs(beta) < 7500 and not src and STEPDST(me, k, side, E):
+         static = EVAL(b, w, k, side, c)
+@@ -296,16 +298,19 @@
+     if gp >= MAXPLIES:
+         return DR if side == ME else -DR
+     if len(moves) > 1:
+-        Hg = H.get
+         pr = PROMO[side]
+-        kk0 = KIL[ply][0] if ply < 512 else None
+-        kk1 = KIL[ply][1] if ply < 512 else None
+-        def _sc(m):
+-            f, t, cap, path = m
+-            kb = (2 << 37) if m == kk0 else ((1 << 37) if m == kk1 else 0)
+-            if cap:
+-                return ((cap.bit_count() + (cap & k).bit_count()) << 40) + (bool((f & ~k) and (t & pr)) << 39) + kb + Hg(f | (t << 36) | (side << 72), 0)
+-            return (bool((f & ~k) and (t & pr)) << 39) + kb + Hg(f | (t << 36) | (side << 72), 0)
++        if src:
++            def _sc(m):
++                cap = m[2]
++                return ((cap.bit_count() + (cap & k).bit_count()) << 40) + (bool((m[0] & ~k) and (m[1] & pr)) << 39)
++        else:
++            Hg = H.get
++            sk = side << 72
++            kk0 = KIL[ply][0] if ply < 512 else None
++            kk1 = KIL[ply][1] if ply < 512 else None
++            def _sc(m):
++                f = m[0]; t = m[1]
++                return (bool((f & ~k) and (t & pr)) << 39) + ((2 << 37) if m == kk0 else ((1 << 37) if m == kk1 else 0)) + Hg(f | (t << 36) | sk, 0)
+         moves.sort(key=_sc, reverse=True)
+         if ttm is not None and ttm in moves:
+             moves.remove(ttm)
+@@ -399,7 +404,7 @@
+             return ((cap.bit_count() + (cap & k).bit_count()) << 40) + (bool((f & ~k) and (t & pr)) << 39) + Hg(f | (t << 36) | (side << 72), 0)
+         return (bool((f & ~k) and (t & pr)) << 39) + Hg(f | (t << 36) | (side << 72), 0)
+     moves.sort(key=_sc0, reverse=True)
+-    key = b | (w << 36) | (k << 72) | (side << 108) | ((c if (c > 19 or (b | w).bit_count() <= 5) else 0) << 109)
++    key = (b, w, k, side, c if (c > 19 or (b | w).bit_count() <= 5) else 0)
+     e = TT.get(key)
+     if e and e[3] in moves:
+         moves.remove(e[3])

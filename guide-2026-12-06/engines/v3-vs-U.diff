@@ -1,0 +1,161 @@
+--- engine-v2-unified-4311.py	2026-12-05 19:52:26.039523038 +0000
++++ uplus5.py	2026-12-06 02:04:44.787292540 +0000
+@@ -1,4 +1,4 @@
+-import gc, json, os, time, urllib.request as ur
++import gc, json, os, urllib.request as ur
+ INF = 10 ** 9
+ BC = int.bit_count
+ NH=14
+@@ -10,9 +10,6 @@
+ DB = DM[::-1]
+ TT = {}
+ H = {}
+-def newkil():
+-    return [[None] * 2 for _ in range(512)]
+-KIL = newkil()
+ ME = 0
+ DR = 0
+ 
+@@ -174,9 +171,7 @@
+     if gp + ply >= MAXPLIES:
+         return dr
+     if len(moves) > 1:
+-        kk0 = KIL[ply][0]
+-        kk1 = KIL[ply][1]
+-        moves.sort(key=scorer(k, side, kk0, kk1, ttm), reverse=True)
++        moves.sort(key=scorer(k, side, *KIL[ply], ttm), reverse=True)
+     if usett and ttm is None and d >= 4 and len(moves) > 1 and ply > 0:
+         d -= 1
+     nd = max(0, d - (len(moves) > 1))
+@@ -185,10 +180,11 @@
+     if ply == 0:
+         RB = bm
+     a0 = alpha
++    tried = []
+     for i, m in enumerate(moves):
+         quiet = m[2] == 0
+         crown = (m[0] & ~k) and (m[1] & PROMO[side])
+-        iskil = m == KIL[ply][0] or m == KIL[ply][1]
++        iskil = m in KIL[ply]
+         if (i > 0 and static is not None and quiet
+                 and not crown
+                 and not iskil
+@@ -204,7 +200,7 @@
+         if i == 0:
+             v = -S(nb, nw, k2, 1 - side, nc, gp, nd, -beta, -alpha, ply + 1)
+         else:
+-            red = (1 + (1 if (d >= 5 and i >= 6) else 0)) if (ply > 0 and d >= 3 and i >= 3 and quiet
++            red = (1 + (d >= 5 and i >= 6)) if (ply > 0 and d >= 3 and i >= 3 and quiet
+                         and not crown
+                         and not iskil) else 0
+             v = -S(nb, nw, k2, 1 - side, nc, gp, nd - red, -alpha - 1, -alpha, ply + 1)
+@@ -220,9 +216,14 @@
+                     hk = f | (t << 36) | (side << 72)
+                     bonus = min(d * d, 400)
+                     H[hk] = (h := H.get(hk, 0)) + bonus - h * bonus // 1024
++                    mb = d * d // 2
++                    for tm in tried:
++                        tk = tm[0] | (tm[1] << 36) | (side << 72)
++                        H[tk] = (th := H.get(tk, 0)) - mb - th * mb // 1024
+                     if KIL[ply][0] != m:
+                         KIL[ply] = [m, KIL[ply][0]]
+                 break
++        tried.append(m)
+     if usett:
+         sv = best + (ply if best >= 7000 else -ply if best <= -7000 else 0)
+         flag = 2 if best <= a0 else (1 if best >= beta else 0)
+@@ -234,14 +235,11 @@
+     global NODES, LIMIT, KIL, RB
+     NODES = 0
+     LIMIT = budget
+-    if len(TT) > 10 ** 6:
++    if len(TT) > 9 ** 6:
+         TT.clear()
+-    KIL = newkil()
++    KIL = [[None] * 2 for _ in range(512)]
+     b, w, k, side, c = pos
+-    me, op = (b, w) if side == 0 else (w, b)
+-    moves = GEN(me, op, k, side)
+-    best, score = moves[0], 0
+-    prev_best, prev_score = None, 0
++    best = score = prev_best = prev_score = None
+     for D in range(1, 41):
+         RB = best
+         try:
+@@ -250,59 +248,39 @@
+             best = RB
+             break
+         best, score = RB, alpha
+-        if abs(alpha) >= 29000 or (D >= 4 and abs(alpha) >= 7500):
++        if abs(alpha) >= 29000:
+             break
+         if NODES >= LIMIT * 48 // 100 and best == prev_best and score >= prev_score - 25:
+             break
+         prev_best, prev_score = best, score
+     return best, NODES, score
+-ENV = os.environ.get("MAKEFUN_ENV_URL", "")
++ENV = os.environ["MAKEFUN_ENV_URL"]
+ def post(route, body):
+-    return json.load(ur.urlopen(ur.Request(ENV + route, json.dumps(body).encode(), {"content-type": "application/json"}), timeout=60))
++    return json.load(ur.urlopen(ENV + route, json.dumps(body).encode()))
+ def main():
+-    global ME, DR, MAXPLIES, KIL
++    global ME, DR
+     gc.disable()
+-    bank = m = 0
+-    last = None
++    bank = 0
+     while True:
+-        try:
+-            g = post("/game", {})
+-        except Exception:
+-            time.sleep(2)
+-            continue
++        g = post("/game", {})
+         if g["status"] == "done":
+             return
+-        if g["game"] != last:
+-            last = g["game"]
+-            m = 0
+-            ME = g["colour"] != "black"
+-            r = g["opponent_rating"]
+-            DR = 20 if g["handicap"] else (0 if r >= 1560 else -25)
+-            MAXPLIES = g["max_plies"]
+-            bank += 6200 * (8 if r < 1050 else 28 if r < 1350 else 122)
++        m = 0
++        ME = g["colour"] != "black"
++        r = g["opponent_rating"]
++        DR = 20 if g["handicap"] else -25
++        bank += 6200 * (8 if r < 1050 else 28 if r < 1350 else 122)
+         while g["status"] == "your_move":
+             L = g["legal_moves"]
+-            if len(L) == 1:
+-                mv = L[0]
+-            else:
+-                pos = PARSE(g["position"])
+-                gp = g["plies"]
+-                budget = min(140000, max(415, bank // max(10, 28 - m)))
+-                best, used, *_ = THINK(pos, gp, budget)
++            mv = L[0]
++            if L[1:]:
++                best, used, *_ = THINK(PARSE(g["position"]), g["plies"], min(140000, max(415, bank // max(10, 28 - m))))
+                 bank -= used
+                 m += 1
+                 mv = "".join(map(SQ.get, best[3]))
+-            if mv not in L:
+-                mv = L[0]
+-            gid = g["game"]
+-            try:
+-                g = post("/move", {"game": gid, "move": mv})
+-            except Exception:
+-                try:
+-                    g = post("/move", {"game": gid, "move": L[0]})
+-                except Exception:
+-                    g = post("/game", {})
++                if mv not in L:
++                    mv = L[0]
++            g = post("/move", {"game": g["game"], "move": mv})
+         TT.clear()
+         H.clear()
+-        KIL = newkil()
+ main()
